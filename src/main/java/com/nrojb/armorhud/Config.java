@@ -1,4 +1,4 @@
-package com.bearvspython.armorhud;
+package com.nrojb.armorhud;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
@@ -94,6 +94,15 @@ public class Config {
         }
     }
 
+    public enum Visibility {
+        ALWAYS,
+        LOW_DURABILITY,
+        NEVER;
+
+        @Override
+        public String toString() { return name().toLowerCase(); }
+    }
+
 
     public static final ModConfigSpec.ConfigValue<Double> horizontalOffset = BUILDER
             .comment("X Position of the armor HUD from the anchor point")
@@ -139,9 +148,13 @@ public class Config {
             .comment("Color style for durability number")
             .defineEnum("durabilityNumberColor", DurabilityNumberColor.WHITE);
 
-    public static final ModConfigSpec.BooleanValue visible = BUILDER
+    public static final ModConfigSpec.EnumValue<Visibility> visibility = BUILDER
             .comment("Toggle the visibility of the armor HUD")
-            .define("visible", true);
+            .defineEnum("visibility", Visibility.ALWAYS);
+
+    public static final ModConfigSpec.BooleanValue useVanillaDurabilityBar = BUILDER
+            .comment("Toggle using the vanilla durability bar instead of centered bar (may be used to fix mods without support)")
+            .define("useVanillaDurabilityBar", false);
 
     static final ModConfigSpec SPEC = BUILDER.build();
 }
