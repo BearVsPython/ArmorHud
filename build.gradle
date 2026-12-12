@@ -112,7 +112,7 @@ configurations {
 
 dependencies {
     //runtimeOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}"
-    compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
+    //compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.

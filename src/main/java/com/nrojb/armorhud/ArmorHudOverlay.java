@@ -1,17 +1,15 @@
 package com.nrojb.armorhud;
 
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-import net.neoforged.neoforge.client.gui.GuiLayer;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
+import net.neoforged.neoforge.client.gui.HudLayer;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -24,15 +22,15 @@ public class ArmorHudOverlay {
     private static final int ITEM_SLOT_TEXTURE_HEIGHT = 24;
     private static final int ITEM_ICON_SIZE = 16;
 
-    public static void register(RegisterGuiLayersEvent event) {
-        event.registerAbove(VanillaGuiLayers.HOTBAR, Overlay.ID, new Overlay());
+    public static void register(RegisterHudLayersEvent event) {
+        event.registerAbove(VanillaHudLayers.HOTBAR, Overlay.ID, new Overlay());
     }
 
-    public static class Overlay implements GuiLayer {
+    public static class Overlay implements HudLayer {
         public static final Identifier ID = Identifier.fromNamespaceAndPath(ArmorHud.MODID, "armor_hud");
 
         @Override
-        public void render(@NotNull GuiGraphicsExtractor guiGraphics, @NotNull DeltaTracker deltaTracker) {
+        public void render(@NotNull GuiGraphicsExtractor guiGraphics) {
             Minecraft mc = Minecraft.getInstance();
             if (Config.visibility.get() == Config.Visibility.NEVER || mc.gui.hud.isHidden() || mc.player == null || mc.gameMode == null) {
                 return;
@@ -67,11 +65,11 @@ public class ArmorHudOverlay {
                 armorStack.add(stack);
             }
 
-            if (ArmorHud.CURIOS_LOADED) {
-                ArrayList<ItemStack> curiosArmor = CuriosCompat.getCuriosItems(mc.player);
-                curiosArmor.addAll(armorStack);
-                armorStack = curiosArmor;
-            }
+            //if (ArmorHud.CURIOS_LOADED) {
+            //    ArrayList<ItemStack> curiosArmor = CuriosCompat.getCuriosItems(mc.player);
+            //    curiosArmor.addAll(armorStack);
+            //    armorStack = curiosArmor;
+            //}
 
             if (armorStack.isEmpty()) {
                 return;
@@ -178,7 +176,7 @@ public class ArmorHudOverlay {
 
                     // Render item slot if enabled
                     if (showItemSlot) {
-                        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, ITEM_SLOT_TEXTURE, ITEM_SLOT_TEXTURE_WIDTH, ITEM_SLOT_TEXTURE_HEIGHT, 0, 0, xPos-3, yPos-4, 22, 23);
+                        guiGraphics.blitSprite(GuiPipeline.TEXTURED, ITEM_SLOT_TEXTURE, ITEM_SLOT_TEXTURE_WIDTH, ITEM_SLOT_TEXTURE_HEIGHT, 0, 0, xPos-3, yPos-4, 22, 23);
                     }
 
                     // Render armor item
@@ -191,15 +189,15 @@ public class ArmorHudOverlay {
                             guiGraphics.itemDecorations(mc.font, armorItem.getStack(), xPos, yPos);
                         } else {
                             int max = 14;
-                            int barWidth = Mth.clamp(Math.round((float) max - (float) armorItem.getDamageValue() * (float) max / (float) armorItem.getMaxDamage()), 0, max);
+                            int barWidth = (int) Math.clamp(Math.round((float) max - (float) armorItem.getDamageValue() * (float) max / (float) armorItem.getMaxDamage()), 0, max);
                             int x = (int) ((16 - max) / 2f);
                             int y = 13;
 
                             x += xPos;
                             y += yPos;
 
-                            guiGraphics.fill(RenderPipelines.GUI, x, y, x + max, y + 2, -16777216);
-                            guiGraphics.fill(RenderPipelines.GUI, x, y, x + barWidth, y + 1, ARGB.opaque(armorItem.getBarColor()));
+                            guiGraphics.fill(x, y, x + max, y + 2, -16777216);
+                            guiGraphics.fill(x, y, x + barWidth, y + 1, ARGB.opaque(armorItem.getBarColor()));
                         }
                     }
 

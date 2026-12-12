@@ -6,14 +6,14 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 
 @Mod(value = ArmorHud.MODID, dist = Dist.CLIENT)
 public class ArmorHud {
     public static final String MODID = "armorhud";
-    public static final boolean CURIOS_LOADED = net.neoforged.fml.ModList.get().isLoaded("curios");
+    public static final boolean CURIOS_LOADED = false; //net.neoforged.fml.ModList.get().isLoaded("curios");
 
     public ArmorHud(IEventBus modEventBus, ModContainer container) {
         // Allows NeoForge to create a config screen for this mod's configs.
@@ -24,7 +24,7 @@ public class ArmorHud {
     }
 
     @SubscribeEvent
-    private void onRegisterHudHandler(final RegisterGuiLayersEvent event) {
+    private void onRegisterHudHandler(final RegisterHudLayersEvent event) {
         ArmorHudOverlay.register(event);
     }
 }
